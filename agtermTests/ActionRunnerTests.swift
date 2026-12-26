@@ -232,6 +232,41 @@ final class ActionRunnerTests: XCTestCase {
         XCTAssertFalse(fix.monitor.handle(keyDown("2", keyCode: 19, mods: [], type: .keyUp), in: window))
     }
 
+    func testDirectPaneKeyBindingRunsInsteadOfFocusingPane() throws {
+        let press = keyDown("2", keyCode: 19, mods: .control)
+        let chord = try XCTUnwrap(press.menuChord)
+        let fix = try fixture(keymap: "map \(chord.displayString) toggle_sidebar")
+        let session = try XCTUnwrap(fix.store.activeSession)
+        session.hasSplit = true
+        session.isSplit = true
+        XCTAssertTrue(fix.monitor.handle(press, in: window))
+        XCTAssertNotEqual(fix.store.sidebarVisible, fix.sidebarBefore)
+        XCTAssertFalse(session.splitFocused)
+        XCTAssertTrue(fix.monitor.handle(keyDown("2", keyCode: 19, mods: [], type: .keyUp), in: window))
+    }
+
+    func testPrimaryPaneKeyBindingReachesMenuFromFieldEditor() throws {
+        let chord = try XCTUnwrap(keyDown("2", keyCode: 19, mods: .control).menuChord)
+        let fix = try fixture(keymap: "map \(chord.displayString) toggle_sidebar")
+        let editor = NSTextView()
+        editor.isFieldEditor = true
+        window.contentView = editor
+        XCTAssertTrue(window.makeFirstResponder(editor))
+        let target = MenuTarget(fix, action: .toggleSidebar)
+        let menu = NSMenu()
+        let item = menu.addItem(withTitle: "Toggle Sidebar", action: #selector(MenuTarget.performAction(_:)),
+                                keyEquivalent: chord.key)
+        item.keyEquivalentModifierMask = .control
+        item.target = target
+        let press = try current(keyDown(chord.key, keyCode: 19, mods: .control))
+        XCTAssertFalse(fix.monitor.handle(press, in: window))
+        XCTAssertEqual(fix.store.sidebarVisible, fix.sidebarBefore)
+        XCTAssertTrue(menu.performKeyEquivalent(with: press))
+        XCTAssertNotEqual(fix.store.sidebarVisible, fix.sidebarBefore)
+        XCTAssertTrue(fix.monitor.handle(keyDown(chord.key, keyCode: 19, mods: .control, repeating: true), in: window))
+        XCTAssertTrue(fix.monitor.handle(keyDown(chord.key, keyCode: 19, mods: [], type: .keyUp), in: window))
+    }
+
     func testPaneKeyLeaderIsListedAndDoesNotArmInAnEditor() throws {
         let press = keyDown("2", keyCode: 19, mods: .control)
         let chord = try XCTUnwrap(press.menuChord).displayString

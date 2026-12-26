@@ -5,6 +5,7 @@ public struct ControlKeymapAction: Codable, Sendable, Equatable {
     /// The resolved chord in kitty syntax (`cmd+shift+e`), omitted when the action is keyless.
     public var chord: String?
     /// The action's monitor-bound alternatives in kitty syntax (`ctrl+space>s`), omitted when it has none.
+    /// Pane actions also include any active physical fallback in the current keyboard layout's spelling.
     ///
     /// `chord` stays the MENU key equivalent alone so it keeps comparing directly against the `menu` half;
     /// a leader sequence or a second chord can only reach the key monitor, never an `NSMenuItem`.

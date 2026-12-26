@@ -2662,6 +2662,8 @@ or `f1` through `f20`. A key typed with Shift is written `shift+<base>`
 (`shift+/` = `?`, `shift+=` = `+`, `shift+5` = `%`), the base key,
 not the shifted glyph. For an unshifted plus key, use `ctrl++` for Control and that key, as on the
 first number-row key on Czech and Slovak layouts. A bare `+` or `>` is still a separator.
+On US keyboards, ⌘⇧= also matches `cmd++` when it is the primary shortcut for `increase_font_size`.
+For ⌘⇧= as an alternative or sequence tail, write `cmd+shift+=` explicitly.
 A `map` line may not bind a bare, modifier-less arrow (`map left …`) —
 a built-in rides an always-on menu key-equivalent, so a bare arrow would swallow the key everywhere;
 any modifier makes it bindable. The switcher reserves Tab with Control held. The physical Ctrl+1 and
