@@ -2660,8 +2660,9 @@ A **chord** is modifier words joined by `+` then a base key: modifiers `ctrl`, `
 base key is a single character or `tab`/`space`/`return`/`delete`/`left`/`right`/`up`/`down`,
 or `f1` through `f20`. A key typed with Shift is written `shift+<base>`
 (`shift+/` = `?`, `shift+=` = `+`, `shift+5` = `%`), the base key,
-not the shifted glyph. `+`/`>` can't be a bare key token (they are the separators), though those keys are
-bindable via `shift+=`/`shift+.`. A `map` line may not bind a bare, modifier-less arrow (`map left …`) —
+not the shifted glyph. For an unshifted plus key, use `ctrl++` for Control and that key, as on the
+first number-row key on Czech and Slovak layouts. A bare `+` or `>` is still a separator.
+A `map` line may not bind a bare, modifier-less arrow (`map left …`) —
 a built-in rides an always-on menu key-equivalent, so a bare arrow would swallow the key everywhere;
 any modifier makes it bindable. The switcher reserves Tab with Control held. The physical Ctrl+1 and
 Ctrl+2 number-row keys focus panes on a fresh press if no binding matches. Remapping a pane action

@@ -3,11 +3,6 @@ public struct ControlKeymapAction: Codable, Sendable, Equatable {
     /// The action's `keymap.conf` name, e.g. `close_session`.
     public var action: String
     /// The resolved chord in kitty syntax (`cmd+shift+e`), omitted when the action is keyless.
-    ///
-    /// One shipped default cannot be typed back into `keymap.conf`: `increase_font_size` is ⌘+, rendering
-    /// `cmd++`, which does not re-parse (`+` is the chord joiner). Reported verbatim anyway — the live `menu`
-    /// half renders that item identically, so a placeholder would turn the one row that compares correctly
-    /// into a false mismatch.
     public var chord: String?
     /// The action's monitor-bound alternatives in kitty syntax (`ctrl+space>s`), omitted when it has none.
     ///

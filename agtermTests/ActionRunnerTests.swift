@@ -235,23 +235,23 @@ final class ActionRunnerTests: XCTestCase {
     func testPaneKeyLeaderIsListedAndDoesNotArmInAnEditor() throws {
         let press = keyDown("2", keyCode: 19, mods: .control)
         let chord = try XCTUnwrap(press.menuChord).displayString
-        let fix = try fixture(keymap: "map \(chord)>s toggle_sidebar")
+        let fix = try fixture(keymap: "map \(chord)>f5 toggle_sidebar")
         let session = try XCTUnwrap(fix.store.activeSession)
         session.hasSplit = true
         session.isSplit = true
         let server = controlServer(fix)
         let actions = try XCTUnwrap(server.listKeymap().result?.keymap?.actions)
         XCTAssertNil(actions.first { $0.action == "focus_right_pane" }?.alternates)
-        XCTAssertEqual(actions.first { $0.action == "toggle_sidebar" }?.alternates, ["\(chord)>s"])
+        XCTAssertEqual(actions.first { $0.action == "toggle_sidebar" }?.alternates, ["\(chord)>f5"])
         let editor = NSTextView()
         window.contentView = editor
         XCTAssertTrue(window.makeFirstResponder(editor))
         XCTAssertFalse(fix.monitor.handle(press, in: window))
         XCTAssertFalse(session.splitFocused)
         window.makeFirstResponder(nil)
-        XCTAssertFalse(fix.monitor.handle(sidebarTail, in: window))
+        XCTAssertFalse(fix.monitor.handle(f5(), in: window))
         XCTAssertTrue(fix.monitor.handle(press, in: window))
-        XCTAssertTrue(fix.monitor.handle(sidebarTail, in: window))
+        XCTAssertTrue(fix.monitor.handle(f5(), in: window))
         XCTAssertNotEqual(fix.store.sidebarVisible, fix.sidebarBefore)
         XCTAssertFalse(session.splitFocused)
 
