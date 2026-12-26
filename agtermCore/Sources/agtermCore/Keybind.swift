@@ -208,10 +208,9 @@ public func namedKey(forKeyEquivalent character: String) -> String? {
     }
 }
 
-/// Ctrl-Tab allows extra modifiers. The physical pane shortcuts require Control alone.
+/// The session switcher takes Ctrl-Tab even with additional modifiers.
 public func isReservedMonitorChord(_ chord: Chord) -> Bool {
-    if chord.mods.contains(.control), chord.key == "tab" { return true }
-    return chord.mods == .control && (chord.key == "1" || chord.key == "2")
+    chord.mods.contains(.control) && chord.key == "tab"
 }
 
 /// A single key press: zero or more modifiers plus a base key (a lowercased single character or one

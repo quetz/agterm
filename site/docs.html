@@ -1497,7 +1497,8 @@ open Makefile,*.go,*.tex code -g &quot;$AGT_PATH:${AGT_LINE:-1}&quot;</code></pr
 <li>A built-in's menu shortcut is a single chord. A leader sequence binds as an alternative and never shows next to the menu item.</li>
 <li>A built-in cannot be bound to a bare arrow key with no modifier: it would take the key from the terminal, the palettes, the dashboard and every text field. Any modifier makes it bindable.</li>
 <li><code>+</code> and <code>&gt;</code> cannot be a bare key, since they are separators; bind those keys as <code>shift+=</code> and <code>shift+.</code>.</li>
-<li>The switcher reserves Tab with Control held. Ctrl-1 and Ctrl-2 are reserved for pane focus. They use the physical number-row keys even if you remap the pane actions.</li>
+<li>The switcher reserves Tab with Control held. The physical Ctrl-1 and Ctrl-2 keys on the number row focus panes when no binding matches. Remapping <code>focus_right_pane</code> to F6 keeps Ctrl-2. To give that key to another action, use the character your layout produces, for example <code>map ctrl+2 next_session</code> on US or <code>map ctrl+é next_session</code> on French. Either key can start or finish a sequence.</li>
+<li>In Find, the pane shortcut still works unless a binding starts with that key. Press Control before the number. Adding Control to a held number no longer switches panes. Check <code>agtermctl keymap list</code> for the current layout's shortcuts.</li>
 <li>Shortcut hints differ by verb. A built-in shows macOS glyphs (⌘⇧E), alternatives separated by spaces and a sequence's chords joined by <code>&gt;</code> (⌘T ⌃A&gt;T), in the palette and in tooltips. A command shows the spelling you typed (<code>cmd+shift+e</code>), alternatives joined by <code>|</code>.</li>
 </ul>
 </section>

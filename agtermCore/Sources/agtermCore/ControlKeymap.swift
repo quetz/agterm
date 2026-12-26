@@ -168,10 +168,11 @@ public extension ControlKeymap {
     /// file's own reference comment does (window, workspace, session, …) instead of scattering them
     /// alphabetically.
     static func project(keymap: Keymap, diagnostics: [KeymapDiagnostic], path: String,
-                        menu: [ControlKeymapMenuItem]? = nil) -> ControlKeymap {
+                        menu: [ControlKeymapMenuItem]? = nil, paneFallbacks: [Action: Chord] = [:]) -> ControlKeymap {
         let actions = Action.bindable.map { action in
             let resolved = keymap.equivalent(for: action)
-            let alternates = keymap.sequences(for: action).map(\.displayString)
+            var alternates = keymap.sequences(for: action).map(\.displayString)
+            if let fallback = paneFallbacks[action] { alternates.append(fallback.displayString) }
             return ControlKeymapAction(action: action.rawValue,
                                        chord: resolved?.displayString,
                                        alternates: alternates.isEmpty ? nil : alternates,
